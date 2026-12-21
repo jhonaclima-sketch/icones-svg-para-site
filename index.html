@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Ícones SVG para Site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Ícones <span class="grad">SVG</span> para site</h1>
+      <p class="sub">Ícones prontos para os seus sites: busque pelo nome, ajuste tamanho, cor e espessura, e copie o código SVG para colar direto no HTML. Sem imagem, sem biblioteca — o ícone fica nítido em qualquer tamanho.</p>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b id="statTotal">–</b><span>ícones</span></div>
+      <div class="stat"><b id="statCats">–</b><span>categorias</span></div>
+      <div class="stat"><b>1 clique</b><span>para copiar</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <div class="tool-row">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="search" type="search" placeholder="Buscar ícone… ex.: whatsapp, carrinho, coração" aria-label="Buscar ícone pelo nome">
+      </div>
+      <button class="btn" id="themeBtn" type="button" aria-label="Alternar fundo claro e escuro">🌙 Fundo escuro</button>
+    </div>
+    <nav class="chips" id="chips" aria-label="Filtrar por categoria"></nav>
+    <div class="controls">
+      <label class="control">Tamanho
+        <input type="range" id="sizeRange" min="20" max="64" step="2" value="40">
+        <output id="sizeOut">40px</output>
+      </label>
+      <div class="control">Espessura
+        <div class="seg" id="strokeSeg" role="group" aria-label="Espessura do traço">
+          <button type="button" data-sw="1.5">Fina</button>
+          <button type="button" data-sw="2" class="active">Normal</button>
+          <button type="button" data-sw="2.6">Grossa</button>
+        </div>
+      </div>
+      <div class="control">Cor
+        <div class="swatches" id="swatches"></div>
+        <input class="color-pick" type="color" id="colorPick" value="#6d28d9" aria-label="Escolher outra cor">
+      </div>
+      <label class="control toggle">
+        <input type="checkbox" id="currentColorToggle">
+        <span>Código com <code>currentColor</code></span>
+      </label>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <p class="result-line" id="resultLine"></p>
+  <section class="grid" id="grid" aria-live="polite"></section>
+  <div class="empty" id="empty" hidden>
+    <b>Nenhum ícone encontrado.</b><br>
+    Tente outro nome — por exemplo “telefone”, “estrela” ou “baixar” — ou limpe a busca para ver todos.
+  </div>
+
+  <section class="recent" id="recent">
+    <h2>Copiados agora</h2>
+    <p class="result-line" style="margin:0">Toque num ícone para copiar de novo, já com o tamanho e a cor atuais.</p>
+    <div class="recent-list" id="recentList"></div>
+  </section>
+
+  <section class="how">
+    <h2>Como usar no seu site</h2>
+    <p class="lead">O SVG é um código que você cola no HTML, igual a uma tag comum. Não precisa baixar imagem nem instalar nada.</p>
+    <div class="steps">
+      <article class="step">
+        <div class="num">1</div>
+        <h3>Copie e cole no HTML</h3>
+        <p>Clique em <b>Copiar SVG</b> no ícone que quiser e cole o código onde ele deve aparecer: num botão, no menu, no rodapé…</p>
+        <pre class="code">&lt;button&gt;
+  &lt;svg width="24" height="24" …&gt;…&lt;/svg&gt;
+  Falar no WhatsApp
+&lt;/button&gt;</pre>
+      </article>
+      <article class="step">
+        <div class="num">2</div>
+        <h3>Mude o tamanho</h3>
+        <p>É só trocar os números de <b>width</b> e <b>height</b>. Como é vetor, o ícone continua nítido — pode usar 16px no menu ou 64px num destaque.</p>
+        <pre class="code">&lt;svg width="32" height="32"
+     viewBox="0 0 24 24" …&gt;</pre>
+      </article>
+      <article class="step">
+        <div class="num">3</div>
+        <h3>Mude a cor pelo CSS</h3>
+        <p>Com a opção <b>currentColor</b> ligada, o ícone herda a cor do texto. Aí você controla tudo pelo CSS, inclusive o efeito ao passar o mouse.</p>
+        <pre class="code">.botao { color: #6d28d9; }
+.botao:hover { color: #0d9488; }</pre>
+      </article>
+    </div>
+    <div class="tip">
+      <b>Dica de acessibilidade:</b> quando o ícone é só enfeite ao lado de um texto, adicione <code>aria-hidden="true"</code> na tag <code>&lt;svg&gt;</code>. Quando o ícone é o único conteúdo de um botão, coloque um <code>aria-label</code> no botão, por exemplo <code>aria-label="Abrir menu"</code>.
+    </div>
+  </section>
+</main>
+
+<footer>Feito para colar nos seus projetos: ajuste, copie e use à vontade.</footer>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="detailName">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div>
+        <h2 id="detailName">Ícone</h2>
+        <p class="cat" id="detailCat"></p>
+      </div>
+      <button class="close-btn" id="closeBtn" type="button" aria-label="Fechar">✕</button>
+    </div>
+
+    <div class="previews">
+      <div class="preview-wrap"><div class="preview light" id="prevLight"></div><small>fundo claro</small></div>
+      <div class="preview-wrap"><div class="preview dark" id="prevDark"></div><small>fundo escuro</small></div>
+      <div class="preview-wrap"><div class="preview brand" id="prevBrand"></div><small>sobre cor</small></div>
+    </div>
+
+    <div class="detail-controls">
+      <label class="control">Tamanho no código
+        <input type="range" id="detailSize" min="16" max="96" step="2" value="24">
+        <output id="detailSizeOut">24px</output>
+      </label>
+      <div class="control">Cor
+        <div class="swatches" id="detailSwatches"></div>
+      </div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-head">
+        <div><b>Código SVG</b><small>cole direto no HTML, onde o ícone deve aparecer</small></div>
+        <button class="copy-btn" id="copySvgBtn" type="button">Copiar</button>
+      </div>
+      <pre class="code" id="codeSvg"></pre>
+    </div>
+
+    <div class="code-block">
+      <div class="code-head">
+        <div><b>Usar como fundo no CSS</b><small>para ícones em botões e campos via background-image</small></div>
+        <button class="copy-btn ghost" id="copyCssBtn" type="button">Copiar</button>
+      </div>
+      <pre class="code" id="codeCss"></pre>
+    </div>
+
+    <div class="sheet-actions">
+      <button class="btn primary" id="downloadBtn" type="button">Baixar arquivo .svg</button>
+      <button class="btn" id="copyHtmlBtn" type="button">Copiar dentro de um botão</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
